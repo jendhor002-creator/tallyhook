@@ -2,12 +2,13 @@
 package io.tallyhook.api
 
 import io.tallyhook.outbox.OutboxConfiguration
+import io.tallyhook.webhooks.WebhooksConfiguration
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication
 import org.springframework.context.annotation.Import
 
 @SpringBootApplication
-@Import(OutboxConfiguration::class)
+@Import(OutboxConfiguration::class, WebhooksConfiguration::class)
 class TallyhookApplication
 
 fun main(args: Array<String>) {

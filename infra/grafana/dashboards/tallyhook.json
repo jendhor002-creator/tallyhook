@@ -99,6 +99,72 @@
         "x": 0,
         "y": 13
       }
+    },
+    {
+      "id": 5,
+      "title": "Webhook pending deliveries",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "tallyhook_webhooks_deliveries_pending",
+          "legendFormat": "pending",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "h": 5,
+        "w": 8,
+        "x": 0,
+        "y": 18
+      }
+    },
+    {
+      "id": 6,
+      "title": "Webhook dead-letter deliveries",
+      "type": "stat",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "tallyhook_webhooks_deliveries_dead_current",
+          "legendFormat": "dead",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "h": 5,
+        "w": 8,
+        "x": 8,
+        "y": 18
+      }
+    },
+    {
+      "id": 7,
+      "title": "Webhook successful delivery rate",
+      "type": "timeseries",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "rate(tallyhook_webhooks_deliveries_succeeded_total[5m])",
+          "legendFormat": "deliveries/s",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "h": 5,
+        "w": 8,
+        "x": 16,
+        "y": 18
+      }
     }
   ]
 }

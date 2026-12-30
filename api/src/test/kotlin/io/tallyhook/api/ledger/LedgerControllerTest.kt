@@ -6,6 +6,13 @@ import io.tallyhook.outbox.OutboxMetrics
 import io.tallyhook.outbox.OutboxRelay
 import io.tallyhook.outbox.OutboxStore
 import io.tallyhook.outbox.OutboxWriter
+import io.tallyhook.webhooks.WebhookCrypto
+import io.tallyhook.webhooks.WebhookDispatcher
+import io.tallyhook.webhooks.WebhookKafkaListener
+import io.tallyhook.webhooks.WebhookMetrics
+import io.tallyhook.webhooks.WebhookService
+import io.tallyhook.webhooks.WebhookStore
+import io.tallyhook.webhooks.WebhookUrlPolicy
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -14,6 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest
 import org.springframework.boot.test.mock.mockito.MockBean
 import org.springframework.http.MediaType
+import org.springframework.kafka.core.ConsumerFactory
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post
@@ -41,6 +49,30 @@ class LedgerControllerTest {
 
     @MockBean
     lateinit var outboxWriter: OutboxWriter
+
+    @MockBean
+    lateinit var webhookCrypto: WebhookCrypto
+
+    @MockBean
+    lateinit var webhookDispatcher: WebhookDispatcher
+
+    @MockBean
+    lateinit var webhookKafkaListener: WebhookKafkaListener
+
+    @MockBean
+    lateinit var webhookMetrics: WebhookMetrics
+
+    @MockBean
+    lateinit var webhookService: WebhookService
+
+    @MockBean
+    lateinit var webhookStore: WebhookStore
+
+    @MockBean
+    lateinit var webhookUrlPolicy: WebhookUrlPolicy
+
+    @MockBean
+    lateinit var consumerFactory: ConsumerFactory<String, String>
 
     @Test
     fun `tenant header is required`() {

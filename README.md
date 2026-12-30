@@ -2,7 +2,7 @@
 
 Tallyhook is a multi-tenant double-entry ledger and reliable webhook delivery platform built with Kotlin and Spring Boot.
 
-The project has a pure Kotlin ledger core, a PostgreSQL-backed ledger HTTP API, and a transactional outbox with a Kafka relay. Webhooks and reconciliation are later phases.
+The project has a pure Kotlin ledger core, a PostgreSQL-backed ledger HTTP API, a transactional outbox with a Kafka relay, and reliable tenant-scoped webhook delivery.
 
 ## Requirements
 
@@ -118,6 +118,16 @@ curl --fail --silent --show-error -X POST \
 
 Ledger events are published to `tallyhook.ledger.events` with at-least-once delivery. Consumers must deduplicate using the envelope's `eventId`. Ordering is guaranteed only within each tenant-and-aggregate Kafka key; there is no global ordering across aggregates. See [docs/outbox.md](docs/outbox.md).
 
+## Webhooks
+
+Create and manage HTTPS webhook endpoints under `/v1/webhooks` with
+`X-Tenant-Id`. Endpoint secrets are returned only on creation, encrypted at
+rest, and require `TALLYHOOK_WEBHOOK_ENCRYPTION_KEY`; delivery uses HMAC-SHA256
+signatures. Deliveries are retried from PostgreSQL state and dispatched through
+RabbitMQ. Ordering between webhook deliveries is not guaranteed. See
+[docs/webhooks.md](docs/webhooks.md) for routes, signature verification,
+security restrictions, retries, and configuration.
+
 ## Project modules
 
 | Module | Responsibility |
@@ -126,7 +136,7 @@ Ledger events are published to `tallyhook.ledger.events` with at-least-once deli
 | `ledger-core` | Pure Kotlin ledger rules |
 | `api` | PostgreSQL persistence and Spring Boot ledger HTTP API |
 | `outbox` | Reliable event outbox and relay |
-| `webhooks` | Reliable webhook delivery |
+| `webhooks` | Tenant-scoped durable webhook subscriptions and delivery |
 | `reconciliation` | Comparing ledger records with external statements |
 
 ## Quality checks
@@ -149,7 +159,7 @@ docker compose config --quiet
 1. Phase 2: `ledger-core` — done
 2. Phase 3: persistence and ledger API — done
 3. Phase 4: outbox — done
-4. Phase 5: webhooks
+4. Phase 5: webhooks — done
 5. Phase 6: reconciliation
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow.
