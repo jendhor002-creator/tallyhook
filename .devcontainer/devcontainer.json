@@ -1,5 +1,6 @@
 // This file defines a JDK 21 development container for Tallyhook.
 {
+  "features": {"ghcr.io/devcontainers/features/docker-in-docker:2": {"moby": false}},
   "name": "Tallyhook",
   "image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
   "containerEnv": {
