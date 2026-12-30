@@ -1,12 +1,13 @@
 // This file defines a JDK 21 development container for Tallyhook.
 {
+  "features": {"ghcr.io/devcontainers/features/docker-in-docker:2": {"moby": false}},
   "name": "Tallyhook",
   "image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
   "containerEnv": {
-    "JAVA_HOME": "/usr/local/sdkman/candidates/java/current"
+    "JAVA_HOME": "/usr/lib/jvm/msopenjdk-current"
   },
   "forwardPorts": [8080, 5432, 9092, 5672, 15672],
-  "postCreateCommand": "sdk env install && ./gradlew --version",
+  "postCreateCommand": "./gradlew --version",
   "customizations": {
     "vscode": {
       "extensions": [

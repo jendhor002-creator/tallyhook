@@ -6,7 +6,7 @@
 Install JDK 21 and Docker Compose v2. Point `JAVA_HOME` at JDK 21 before running Gradle or Make targets:
 
 ```sh
-export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+export JAVA_HOME=/usr/lib/jvm/msopenjdk-current
 ```
 
 The project also provides an `.sdkmanrc` pin for SDKMAN users. Start the supporting services with:

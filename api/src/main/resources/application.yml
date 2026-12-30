@@ -14,6 +14,11 @@ spring:
       connection-timeout: 3000
   kafka:
     bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:29092}
+    consumer:
+      enable-auto-commit: false
+      group-id: tallyhook-webhooks
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
     producer:
       acks: all
       properties:
@@ -54,6 +59,22 @@ tallyhook:
     backoff-jitter: ${TALLYHOOK_OUTBOX_BACKOFF_JITTER:0.2}
     claim-lease: ${TALLYHOOK_OUTBOX_CLAIM_LEASE:1m}
 
+  webhooks:
+    enabled: ${TALLYHOOK_WEBHOOKS_ENABLED:true}
+    topic: ${TALLYHOOK_WEBHOOKS_TOPIC:tallyhook.ledger.events}
+    queue: ${TALLYHOOK_WEBHOOKS_QUEUE:tallyhook.webhooks.deliveries}
+    poll-interval: ${TALLYHOOK_WEBHOOKS_POLL_INTERVAL:500ms}
+    batch-size: ${TALLYHOOK_WEBHOOKS_BATCH_SIZE:50}
+    max-attempts: ${TALLYHOOK_WEBHOOKS_MAX_ATTEMPTS:10}
+    base-backoff: ${TALLYHOOK_WEBHOOKS_BASE_BACKOFF:1s}
+    max-backoff: ${TALLYHOOK_WEBHOOKS_MAX_BACKOFF:5m}
+    backoff-jitter: ${TALLYHOOK_WEBHOOKS_BACKOFF_JITTER:0.2}
+    claim-lease: ${TALLYHOOK_WEBHOOKS_CLAIM_LEASE:1m}
+    connect-timeout: ${TALLYHOOK_WEBHOOKS_CONNECT_TIMEOUT:2s}
+    read-timeout: ${TALLYHOOK_WEBHOOKS_READ_TIMEOUT:3s}
+    encryption-key: ${TALLYHOOK_WEBHOOK_ENCRYPTION_KEY:}
+    allow-private-addresses: ${TALLYHOOK_WEBHOOK_ALLOW_PRIVATE_ADDRESSES:false}
+    listener-concurrency: ${TALLYHOOK_WEBHOOKS_LISTENER_CONCURRENCY:4}
 
 server:
   error:
